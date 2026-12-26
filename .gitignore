@@ -6,3 +6,7 @@
 /*.rbxl.lock
 
 sourcemap.json
+/Packages/
+
+# Numbered Blender backups
+*.[bB][lL][eE][nN][dD][0-9]*

@@ -1,15 +1,16 @@
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer
+--!strict
+local players = game:GetService("Players")
+local player = players.LocalPlayer
 
-local ZOOM_DISTANCE = 12
-local FOCUS_OFFSET = Vector3.new(0, 4, 0)
+local zoomDistance = 12
+local focusOffset = Vector3.new(0, 4, 0)
 
-player.CameraMinZoomDistance = ZOOM_DISTANCE
-player.CameraMaxZoomDistance = ZOOM_DISTANCE
+player.CameraMinZoomDistance = zoomDistance
+player.CameraMaxZoomDistance = zoomDistance
 
-local function setCharacterOffset(character: Model)
+local function setCharacterOffset(character: Model): ()
 	local humanoid = character:WaitForChild("Humanoid") :: Humanoid
-	humanoid.CameraOffset = FOCUS_OFFSET
+	humanoid.CameraOffset = focusOffset
 end
 
 if player.Character then

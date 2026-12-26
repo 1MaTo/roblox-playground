@@ -5,6 +5,42 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
+      "Packages": {
+        "$path": "Packages"
+      },
+      "UnitReplication": {
+        "$className": "RemoteEvent"
+      },
+      "DummyCommand": {
+        "$className": "RemoteEvent"
+      },
+      "Assets": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Mobs": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "dummy": {
+            "$className": "MeshPart",
+            "$properties": {
+              "MeshId": "rbxassetid://107953683732424",
+              "TextureID": "",
+              "Color": [1, 0.20784314, 0.21960784],
+              "Material": "SmoothPlastic",
+              "Size": [4.3, 4.87, 3.1],
+              "Position": [0, 2.935, 0],
+              "PivotOffset": [0, -2.435, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Anchored": true,
+              "CanCollide": false,
+              "CanTouch": false,
+              "CanQuery": true,
+              "CastShadow": true,
+              "Transparency": 0,
+              "Reflectance": 0
+            }
+          }
+        }
+      },
       "Shared": {
         "$path": "src/shared"
       }
@@ -26,24 +62,6 @@
 
     "Workspace": {
       "$ignoreUnknownInstances": true,
-      "world-destroyer": {
-        "$className": "Folder",
-        "Part": {
-          "$className": "Part",
-          "$properties": {
-            "Anchored": true,
-            "CanCollide": true,
-            "CanQuery": true,
-            "CanTouch": true,
-            "Color": [0.639216, 0.635294, 0.647059],
-            "Material": "Plastic",
-            "Position": [0, 18, -37],
-            "Shape": "Ball",
-            "Size": [19.305912, 19.305912, 19.305912],
-            "Transparency": 0
-          }
-        }
-      },
       "Baseplate": {
         "$className": "Part",
         "$properties": {

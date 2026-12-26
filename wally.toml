@@ -1,0 +1,11 @@
+[package]
+name = "mato/playground"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+jecs = "ukendio/jecs@0.10.0"
+replecs = "pepeeltoro41/replecs@0.3.1"
+vide = "centau/vide@0.4.1"

@@ -1,9 +1,11 @@
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer
+--!strict
+local players = game:GetService("Players")
+local player = players.LocalPlayer
 
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "Crosshair"
-screenGui.IgnoreGuiInset = true
+screenGui.ScreenInsets = Enum.ScreenInsets.None
+screenGui.ResetOnSpawn = false
 screenGui.Parent = player:WaitForChild("PlayerGui")
 
 local dot = Instance.new("Frame")

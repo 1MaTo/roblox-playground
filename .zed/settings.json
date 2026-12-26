@@ -17,6 +17,16 @@
   "lsp": {
     "luau-lsp": {
       "settings": {
+        "luau-lsp": {
+          "sourcemap": {
+            "enabled": true,
+            "autogenerate": true,
+            "includeNonScripts": true,
+          },
+          "diagnostics": {
+            "strictDatamodelTypes": true,
+          },
+        },
         "roblox": {
           "enabled": true,
           "security_level": "none",
