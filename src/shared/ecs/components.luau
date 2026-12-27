@@ -16,9 +16,12 @@ end
 -- Position is the foot pivot in studs. Rotation is yaw in radians.
 local position: Component<Vector3> = shared("position")
 local rotation: Component<number> = shared("rotation")
+export type MobTemplate = "dummy" | "rangedDummy"
+local mobTemplate: Component<MobTemplate> = shared("mobTemplate")
 local health: Component<number> = shared("health")
 
 return {
+	mobTemplate = mobTemplate,
 	position = position,
 	rotation = rotation,
 	health = health,

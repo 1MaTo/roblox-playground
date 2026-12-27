@@ -6,6 +6,7 @@ local template = replicatedStorage.Assets.Mobs.dummy
 local world = require(replicatedStorage.Shared.ecs.world)
 local components = require(replicatedStorage.Shared.ecs.components)
 local server = require(script.Parent.Parent.ecs.components)
+local traversal = require(script.Parent.Parent.ecs.traversal)
 local units = require(script.Parent.Parent.units)
 
 type Entity = world.Entity
@@ -54,7 +55,12 @@ local function applyCommand(player: Player, action: string, point: Vector3, targ
 		local target = moveTarget(player)
 		local ground = workspace:Raycast(point + Vector3.yAxis, -Vector3.yAxis * 2, params)
 		if target and ground and ground.Normal.Y >= 0.65 and (ground.Position - point).Magnitude < 0.5 then
-			units.moveTo(target, ground.Position)
+			world:remove(target, server.demoPatrol)
+			local pursuit = world:get(target, server.pursuit)
+			if pursuit then
+				pursuit.manual = true
+			end
+			units.moveTo(target, traversal.fitGoal(ground.Position, assert(world:get(target, server.crowdRadius))))
 		end
 	elseif action == "damage" and typeof(targetId) == "number" then
 		-- Client meshes have no physical server counterpart. Check the reported

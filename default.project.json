@@ -38,6 +38,25 @@
               "Transparency": 0,
               "Reflectance": 0
             }
+          },
+          "rangedDummy": {
+            "$className": "MeshPart",
+            "$properties": {
+              "MeshId": "rbxassetid://107953683732424",
+              "TextureID": "",
+              "Color": [0.16, 0.84, 0.32],
+              "Material": "SmoothPlastic",
+              "Size": [4.3, 4.87, 3.1],
+              "Position": [0, 2.935, 0],
+              "PivotOffset": [0, -2.435, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Anchored": true,
+              "CanCollide": false,
+              "CanTouch": false,
+              "CanQuery": true,
+              "CastShadow": true,
+              "Transparency": 0,
+              "Reflectance": 0
+            }
           }
         }
       },

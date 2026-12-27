@@ -17,43 +17,9 @@ world:removed(server.route, function(entity: Entity): ()
 	end
 end)
 
-local clearanceParams = RaycastParams.new()
-clearanceParams.RespectCanCollide = true
-local function clearSegment(origin: Vector3, destination: Vector3): boolean
-	local direction = destination - origin
-	if direction.Magnitude < 0.001 then
-		return true
-	end
-	if direction.Magnitude > 1024 then
-		return false
-	end
-	return workspace:Blockcast(
-		CFrame.new(origin + Vector3.yAxis * 2.55),
-		Vector3.new(4, 4.9, 4),
-		direction,
-		clearanceParams
-	) == nil
-end
-
-local function canWalkDirectly(origin: Vector3, destination: Vector3): boolean
-	if math.abs(origin.Y - destination.Y) > 0.05 then
-		return false
-	end
-	-- A single horizontal block guarantees continuous support between both feet.
-	local down = -Vector3.yAxis * 0.4
-	local lift = Vector3.yAxis * 0.2
-	local start = workspace:Raycast(origin + lift, down, clearanceParams)
-	local finish = workspace:Raycast(destination + lift, down, clearanceParams)
-	if not start or not finish or start.Instance ~= finish.Instance then
-		return false
-	end
-	local floor = start.Instance
-	return floor:IsA("Part")
-		and floor.Shape == Enum.PartType.Block
-		and start.Normal.Y > 0.999
-		and finish.Normal.Y > 0.999
-		and clearSegment(origin, destination)
-end
+local rampRoute = require(script.Parent.Parent["ramp-route"])
+local cornerRoute = require(script.Parent.Parent["corner-route"])
+local traversal = require(script.Parent.Parent.traversal)
 
 local function replaceRoute(entity: Entity, route: server.Route): ()
 	-- Setting over a component doesn't trigger its removal hook.
@@ -72,13 +38,19 @@ local function compute(entity: Entity, origin: Vector3, destination: Vector3, re
 	then
 		return
 	end
-	if canWalkDirectly(origin, destination) then
+	local radius = assert(world:get(entity, server.crowdRadius))
+	if traversal.direct(origin, destination, radius) then
 		replaceRoute(entity, {
 			path = nil,
 			destination = destination,
 			waypoints = { PathWaypoint.new(destination, Enum.PathWaypointAction.Walk) },
 			nextIndex = 1,
 		})
+		return
+	end
+	local corners = rampRoute(origin, destination, radius) or cornerRoute(origin, destination, radius)
+	if corners then
+		replaceRoute(entity, { path = nil, destination = destination, waypoints = corners, nextIndex = 1 })
 		return
 	end
 	local path = pathfindingService:CreatePath({ AgentRadius = 2, AgentHeight = 5, AgentCanJump = false })
@@ -112,7 +84,7 @@ local function compute(entity: Entity, origin: Vector3, destination: Vector3, re
 	-- The old route may have advanced during ComputeAsync. Avoid cutting a corner.
 	local firstStep = waypoints[2].Position
 	local joinPoint = Vector3.new(firstStep.X, current.Y, firstStep.Z)
-	if (current - origin).Magnitude > 0.1 and not clearSegment(current, joinPoint) then
+	if (current - origin).Magnitude > 0.1 and not traversal.clear(current, joinPoint, radius) then
 		path:Destroy()
 		world:remove(entity, server.route)
 		return

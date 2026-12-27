@@ -24,6 +24,7 @@ end
 
 function replication.trackUnit(entity: world.Entity): ()
 	world:add(entity, replecs.networked)
+	world:add(entity, jecs.pair(replecs.reliable, components.mobTemplate))
 	world:add(entity, jecs.pair(replecs.reliable, components.position))
 	world:add(entity, jecs.pair(replecs.reliable, components.rotation))
 	world:add(entity, jecs.pair(replecs.reliable, components.health))
